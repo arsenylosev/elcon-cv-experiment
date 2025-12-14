@@ -1,0 +1,11 @@
+name: yolo-detect-humans-on-pictures
+desc: Test run of YOLO model on an image dataset
+cmd: python main.py --model_ckpt ${YOLO_CKPT} --dataset_path $(DSET_PATH)
+env:
+  python: auto
+inputs:
+  - yolov8n.pt: YOLO_CKPT
+  - path/to/dset: DSET_PATH
+outputs:
+  - results_plot.svg
+cloud-instance-type: gt4i.1
