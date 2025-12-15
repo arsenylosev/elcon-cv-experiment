@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 import argparse
 
 from ultralytics import YOLO
@@ -12,14 +12,15 @@ def run_experiment(dataset_path, model):
     face_counts = []
     confidences = []
     
-    for filename in os.listdir(dataset_path):
-        if filename.endswith(('.jpg', '.png', '.jpeg')):
-            filepath = os.path.join(dataset_path, filename)
-            illum, count, conf = process_image(filepath, model)
-            if illum is not None and count > 0:
-                illuminations.append(illum)
-                face_counts.append(count)
-                confidences.append(conf)
+    dataset_path = Path(dataset_path)
+    all_pictures = list(dataset_path.rglob("*.png")) # find all PNG images in folder
+    needy_pictures = all_pictures[:100] # leave only 100 images for test
+    for filepath in needy_pictures:
+        illum, count, conf = process_image(filepath, model)
+        if illum is not None and count > 0:
+            illuminations.append(illum)
+            face_counts.append(count)
+            confidences.append(conf)
     
     return illuminations, face_counts, confidences
 

@@ -1,5 +1,17 @@
-# ElConRus 2026 CV experiment
-This project is dedicated to the CV experiment with the faces tracking.
+# ElConRus 2026 CV experiment (Low Light Face Detection)
+This project is dedicated to the CV experiment with the faces tracking in low light environments.
+
+## Prerequisites:
+
+- Installed Python/UV for managing virtual environment, [Conda](https://anaconda.org/) is also an option;
+- Cloned repository of this project;
+- A separate checkpoint for YOLO named `yolov8n-face.pt`, trained on human faces (for face detection), placed in the root of the repository and avaliable in [this repository](https://github.com/YapaLab/yolo-face).
+
+> **Hint!** You can directly download this checkpoint by running download with `wget`:
+
+```shell
+wget "https://github.com/YapaLab/yolo-face/releases/download/v0.0.0/yolov8n-face.pt"
+```
 
 ## Project initialization
 
@@ -13,12 +25,16 @@ The command will install all local dependencies inside `.venv` for project usage
 
 After that, you can work with project.
 
-## Executing experiments (test on images)
+## Executing experiments
+
+The testing was performed on both images and video files. For easier reproducing, the scripts were separated.
+
+### Testing dataset from images
 
 When your Python environment is set up, you can run the command:
 
 ```shell
-uv run python main.py --model_ckpt yolov8n.pt --dataset_path /path/to/dataset
+uv run python pictures_main.py --model_ckpt yolov8n.pt --dataset_path /path/to/dataset
 ```
 
-The output will be a SVG plot `results_plot.svg`, which contains distribution of files by their face quantity and illumination inside frame.
+The output will be a PNG plot `results_plot.png`, which contains distribution of files by their face quantity and illumination inside frame.

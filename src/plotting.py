@@ -18,4 +18,4 @@ def plot_results(illuminations, face_counts, confidences):
     
     plt.title('Dependency of face detection from illumination')
     fig.legend(loc='upper left')
-    plt.savefig("results_plot.svg")
+    plt.savefig("results_plot.png")
