@@ -3,7 +3,7 @@ This project is dedicated to the CV experiment with the faces tracking in low li
 
 ## Prerequisites:
 
-- Installed Python/UV for managing virtual environment, [Conda](https://anaconda.org/) is also an option;
+- Installed Python/uv for managing virtual environment, [Conda](https://anaconda.org/) is also an option;
 - Cloned repository of this project;
 - A separate checkpoint for YOLO named `yolov8n-face.pt`, trained on human faces (for face detection), placed in the root of the repository and avaliable in [this repository](https://github.com/YapaLab/yolo-face).
 
@@ -34,7 +34,17 @@ The testing was performed on both images and video files. For easier reproducing
 When your Python environment is set up, you can run the command:
 
 ```shell
-uv run python pictures_main.py --model_ckpt yolov8n.pt --dataset_path /path/to/dataset
+uv run python pictures_main.py --model_ckpt yolov8n-face.pt --dataset_path /path/to/dataset
 ```
 
-The output will be a PNG plot `results_plot.png`, which contains distribution of files by their face quantity and illumination inside frame.
+The output will be a PNG plot `results_plot.png`, which contains distribution of files by their face quantity and illumination inside images.
+
+### Testing dataset from videos
+
+If you are interested in videos testing, run the command:
+
+```shell
+uv run python videos_main.py --model_ckpt yolov8n-face.pt --dataset_path /path/to/dataset
+```
+
+The output will also be saved to `results_plot.png`, as for images.
