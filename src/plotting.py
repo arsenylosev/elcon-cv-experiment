@@ -1,5 +1,8 @@
 import matplotlib.pyplot as plt
 
+# Set the global default font size to 12
+plt.rcParams.update({'font.size': 12})
+
 def plot_results(illuminations, face_counts, confidences):
     """Results visualization."""
     fig, ax1 = plt.subplots(figsize=(10, 6))
@@ -16,6 +19,7 @@ def plot_results(illuminations, face_counts, confidences):
     ax2.set_ylabel('Mean confidence of detection', color='orange')
     ax2.tick_params(axis='y', labelcolor='orange')
     
-    plt.title('Dependency of face detection from illumination')
+    # Title is not necessary for IEEE paper
+    # plt.title('Dependency of face detection from illumination')
     fig.legend(loc='upper left')
-    plt.savefig("results_plot.png")
+    plt.savefig("results_plot.png", dpi=300)
