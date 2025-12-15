@@ -48,3 +48,11 @@ uv run python videos_main.py --model_ckpt yolov8n-face.pt --dataset_path /path/t
 ```
 
 The output will also be saved to `results_plot.png`, as for images.
+
+#### Individual testing of YOLO model
+
+If you need to test individual file, use this command. The output will be saved to *runs* directory inside the project.
+
+```shell
+uv run yolo detect predict model=yolov8n-face.pt source=/path/to/your/image-or-video
+```
